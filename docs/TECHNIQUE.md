@@ -29,7 +29,7 @@ location /api {
 
 5. Deux processus permanents : le cron `* * * * * php /var/www/eglise/backend/artisan schedule:run`, et `php artisan queue:work` sous Supervisor ou systemd. Sans eux, ni publication programmée ni notification.
 6. Derrière un proxy, remplir `TRUSTED_PROXIES`.
-7. Copier régulièrement `storage/app/private/backups` **hors du serveur** et tester une restauration.
+7. Copier régulièrement `storage/app/backups` **hors du serveur** et tester une restauration.
 
 ## Services à ouvrir
 | Service | À quoi il sert | Où le régler |
