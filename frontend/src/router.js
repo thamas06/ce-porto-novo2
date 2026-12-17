@@ -7,6 +7,7 @@ const router = createRouter({
   routes: [
     { path: '/connexion', component: () => import('./views/LoginView.vue'), meta: { public: true } },
     { path: '/lecteur', component: () => import('./views/ReaderView.vue'), meta: { public: true } },
+    { path: '/ouvrir/:type([a-z]+)/:id(\\d+)', component: () => import('./views/OpenView.vue'), meta: { open: true } },
     { path: '/projection/:id', component: () => import('./views/ProjectionView.vue'), meta: { level: 'leader' } },
     { path: '/application', component: () => import('./views/UseAppView.vue'), meta: { level: 'any' } },
     {
@@ -36,6 +37,7 @@ const router = createRouter({
 router.beforeEach(async (to) => {
   if (to.path === '/lecteur') return
   await restore()
+  if (to.meta.open) return
   const u = session.user
   if (to.meta.public) return u ? '/' : undefined
   if (!u) return '/connexion'

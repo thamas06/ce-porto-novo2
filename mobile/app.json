@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "CE Porto-Novo",
+    "slug": "ce-porto-novo",
+    "scheme": "ceportonovo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#1e3a8a",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ceportonovo.app"
+    },
+    "android": {
+      "package": "com.ceportonovo.app",
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "backgroundColor": "#1e3a8a",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-sharing",
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Le micro sert à enregistrer vos notes vocales dans les groupes.",
+          "recordAudioAndroid": true,
+          "enableBackgroundPlayback": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choisissez votre photo de profil ou une image à partager dans un groupe.",
+          "cameraPermission": false,
+          "microphonePermission": "Le micro sert à enregistrer vos notes vocales dans les groupes."
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "L'application ajoute à votre calendrier les programmes que vous choisissez."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#1e3a8a",
+          "defaultChannel": "default"
+        }
+      ]
+    ]
+  }
+}
