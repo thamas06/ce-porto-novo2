@@ -27,9 +27,9 @@ const todo = computed(() => [
     </div>
     <section class="card">
       <h2 class="font-semibold text-slate-900 mb-4">Nouveaux membres par mois</h2>
-      <div class="flex items-end gap-2 h-40">
-        <div v-for="g in d.growth" :key="g.month" class="flex-1 flex flex-col items-center justify-end h-full text-xs text-slate-500">
-          <span class="font-medium text-slate-700">{{ g.count || '' }}</span><span class="w-full max-w-10 rounded-t bg-brand-600" :style="{ height: `${(g.count / max) * 75}%`, minHeight: g.count ? '4px' : '1px' }" /><span class="mt-1">{{ month(g.month) }}</span>
+      <div class="flex items-end gap-1 sm:gap-2 h-40">
+        <div v-for="g in d.growth" :key="g.month" class="flex-1 min-w-0 flex flex-col items-center justify-end h-full text-[10px] sm:text-xs text-slate-500">
+          <span class="font-medium text-slate-700">{{ g.count || '' }}</span><span class="w-full max-w-10 rounded-t bg-brand-600" :style="{ height: `${(g.count / max) * 75}%`, minHeight: g.count ? '4px' : '1px' }" /><span class="mt-1 max-w-full truncate">{{ month(g.month) }}</span>
         </div>
       </div>
     </section>
